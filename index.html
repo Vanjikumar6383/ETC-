@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureFlow AI | SOC Command Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <div class="logo-text">SecureFlow <span>AI</span></div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-section="dashboard">
+                        <span class="icon">⊞</span> Dashboard
+                    </li>
+                    <li data-section="monitor">
+                        <span class="icon">⌖</span> Threat Monitor
+                    </li>
+                    <li data-section="threat-intel">
+                        <span class="icon">⌬</span> Intelligence
+                    </li>
+                    <li data-section="alerts">
+                        <span class="icon">⊠</span> Alerts
+                    </li>
+                    <li data-section="settings">
+                        <span class="icon">⚙</span> Settings
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-card">
+                    <div class="pulse-dot"></div>
+                    <div style="font-size: 0.75rem; font-weight: 600; color: var(--accent-green);">SYSTEM ONLINE</div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.65rem; color: var(--text-dim); text-align: center;">
+                    v1.5.0-STABLE | SOC-CERTIFIED</div>
+            </div>
+        </aside>
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search flows, IPs, or threats...">
+            </div>
+
+            <div class="header-tools">
+                <div class="clock-display" id="clock">12:45:00 PM</div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.8rem; font-weight: 700;">SA Analyst</div>
+                        <div style="font-size: 0.65rem; color: var(--text-dim);">Tier 3 Responder</div>
+                    </div>
+                    <div
+                        style="width: 36px; height: 36px; background: #1e293b; border-radius: 50%; border: 1px solid var(--accent-blue); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem;">
+                        SA</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <!-- Command Prompt Styled Banner -->
+            <div class="banner-panel" id="cli-banner">
+                ┏┓                          ┏━┓┓ 
+                ┗┓┏┓┏┓┓┏┳┓┏┓┏━━┓┏┓┓┏   ┏┓┓  ┣━┃┃ 
+                ┗┛┗ ┗┛┗┻┛┗┗ ┗  ┗┛┗┗┻   ┗┻┗  ┻ ┻┗ 
+                [ SYSTEM INITIALIZED | SOC OPERATIONAL ]
+                [ TARGET ADAPTER: eth0 | MODE: PROMISCUOUS ]
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Analyzed Flows</span>
+                    <div class="stat-value" id="total-flows">0</div>
+                    <div class="stat-meta">Live analysis active</div>
+                </div>
+                <div class="stat-card danger">
+                    <span class="stat-label">Security Threats</span>
+                    <div class="stat-value" id="threat-count" style="color: var(--accent-red);">0</div>
+                    <div class="stat-meta">Immediate action required</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">System Health</span>
+                    <div class="stat-value" style="color: var(--accent-green);">OPTIMAL</div>
+                    <div class="stat-meta">All cores responsive</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">AI Confidence</span>
+                    <div class="stat-value">98.4%</div>
+                    <div class="stat-meta">Neural-RF Baseline</div>
+                </div>
+            </div>
+
+            <!-- Advanced Section: Interactive Graphs -->
+            <div class="dashboard-layout" style="grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem;">
+                <!-- Threat Intelligence Engine -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title"><i>🧠</i> Threat Intelligence Engine</div>
+                    </div>
+                    <div class="intel-box">
+                        <div class="intel-item">
+                            <div class="intel-icon">⚡</div>
+                            <div class="intel-info">
+                                <b>Anomaly Detection</b>
+                                <span>Scanning for TLS version mismatch and cipher anomalies.</span>
+                            </div>
+                        </div>
+                        <div class="intel-item">
+                            <div class="intel-icon">🔍</div>
+                            <div class="intel-info">
+                                <b>Heuristic Analysis</b>
+                                <span>Behavioral pattern recognition active on encrypted flows.</span>
+                            </div>
+                        </div>
+                        <div class="intel-item">
+                            <div class="intel-icon">🛡️</div>
+                            <div class="intel-info">
+                                <b>C2 Blocklist</b>
+                                <span>Vetted intelligence database cross-referencing IPs.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traffic Trends with Horizontal Scroll -->
+                <div class="panel clickable-graph" id="main-graph-panel">
+                    <div class="panel-header">
+                        <div class="panel-title"><i>📈</i> Traffic Behavior Analysis</div>
+                        <span class="zoom-hint">Click to enlarge</span>
+                    </div>
+                    <div class="chart-scroll-container">
+                        <div class="chart-box" style="min-width: 150%; height: 250px;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Grid -->
+            <div class="dashboard-layout">
+                <!-- Scrollable Classification Stream -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title"><i>◈</i> Classification Stream</div>
+                    </div>
+                    <div class="flow-container-box">
+                        <div class="custom-table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Source Node</th>
+                                        <th>Analysis</th>
+                                        <th>Certainty</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="traffic-body">
+                                    <!-- Dynamic JS injection -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forensic Data Feed -->
+                <div class="panel terminal-container">
+                    <div class="panel-header">
+                        <div class="panel-title"><i>🧬</i> Forensic Data Feed</div>
+                    </div>
+                    <div class="terminal-panel">
+                        <div class="terminal-header">
+                            <div class="term-dot dot-red"></div>
+                            <div class="term-dot dot-yellow"></div>
+                            <div class="term-dot dot-green"></div>
+                        </div>
+                        <div class="terminal-body" id="terminal-output">
+                            <!-- Logs here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Graph Modal Overlay -->
+        <div id="graph-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Advanced Traffic Forensics</h2>
+                    <button class="close-modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <canvas id="modalChart"></canvas>
+                </div>
+                <div class="modal-footer">
+                    <p>Real-time behavioral telemetry provided by Neural-RF Engine</p>
+                </div>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+
+</html>
